@@ -46,11 +46,29 @@ function onDrop(event: DragEvent) {
 
 <style scoped>
 .dropzone {
-  border: 2px dashed #2563eb;
+  border: 2px dashed var(--color-primary);
   border-radius: 8px;
-  padding: 2rem;
+  padding: 25px;
   text-align: center;
+  font-size: 15px;
 }
+
+.dropzone p {
+  margin: 8px 0;
+}
+
+.dropzone button {
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 10px 30px;
+  cursor: pointer;
+}
+
+.dropzone button:hover {
+  background: var(--color-bg);
+}
+
 .dragging {
   background: #eff6ff;
 }
