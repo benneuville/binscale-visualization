@@ -15,9 +15,7 @@ function onFileSelected(file: File) {
       <h2>Importer une expérience</h2>
       <importFile @file-selected="onFileSelected" />
       <p v-if="selectedFile" class="file-info">
-        Fichier choisi : {{ selectedFile.name }} ({{
-          (selectedFile.size / 1024 / 1024).toFixed(1)
-        }}
+        Fichier choisi : {{ selectedFile.name }} ({{ (selectedFile.size / 1024 / 1024).toFixed(1) }}
         Mo)
       </p>
     </section>
@@ -44,7 +42,7 @@ h2 {
 }
 
 .file-info {
-  margin: 1rem 0 0;
-  font-size: 0.9rem;
+  margin: 16px 0 0;
+  font-size: 15px;
 }
 </style>

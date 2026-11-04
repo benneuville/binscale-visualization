@@ -59,7 +59,7 @@ function onDrop(event: DragEvent) {
 
 .dropzone button {
   background: #fff;
-  border: 1px solid var(--color-border);
+  border: 2px solid var(--color-border);
   border-radius: 6px;
   padding: 10px 30px;
   cursor: pointer;

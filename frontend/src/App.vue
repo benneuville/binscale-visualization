@@ -32,7 +32,7 @@ import { RouterLink, RouterView } from 'vue-router'
 
 nav {
   display: flex;
-  gap: 0.5rem;
+  gap: 8px;
 }
 
 nav a {
