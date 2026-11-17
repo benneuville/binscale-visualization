@@ -5,6 +5,9 @@
   --color-card: #ffffff;
   --color-border: #d1d5db;
   --color-text: #1f2937;
+  --color-pending: #9ca3af;
+  --color-success: #2f9e5b;
+  --color-error: #d9494f;
 }
 
 * {
