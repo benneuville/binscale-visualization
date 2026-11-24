@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import FileDropzone from '../components/import/FileDropzone.vue'
 import ImportStatus from '../components/import/ImportStatus.vue'
+import ExperienceList from '../components/import/ExperienceList.vue'
 
 // Fichier choisi par l'utilisateur
 const selectedFile = ref<File | null>(null)
@@ -41,6 +42,11 @@ function onFileSelected(file: File) {
       </div>
       <!-- Ligne des états de l'import -->
       <ImportStatus />
+    </section>
+    <!-- Deuxième carte : liste des expériences -->
+    <section class="card">
+      <h2>Mes expériences</h2>
+      <ExperienceList />
     </section>
   </main>
 </template>
@@ -100,5 +106,9 @@ h2 {
 
 .btn-primary:hover {
   filter: brightness(0.9);
+}
+
+.card + .card {
+  margin-top: 10px;
 }
 </style>
