@@ -44,5 +44,17 @@ export const useChartsStore = defineStore('charts', () => {
     nextId++
   }
 
-  return { charts, activeChartId, activeChart, setActive, toggleMeasure, addChart }
+  // Supprime un graphique (on en garde toujours au moins un)
+  function removeChart(id: number) {
+    if (charts.value.length <= 1) return
+    charts.value = charts.value.filter((c) => c.id !== id)
+
+    // Si on a supprimé le graphique actif, le premier restant devient actif
+    if (activeChartId.value === id) {
+      const first = charts.value[0]
+      if (first) activeChartId.value = first.id
+    }
+  }
+
+  return { charts, activeChartId, activeChart, setActive, toggleMeasure, addChart, removeChart }
 })

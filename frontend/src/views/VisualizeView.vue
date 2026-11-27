@@ -51,7 +51,9 @@ function measuresOf(ids: string[]) {
             </label>
           </li>
         </ul>
-        <button type="button" class="btn-secondary">+ Ajouter un graphique</button>
+        <button type="button" class="btn-secondary" @click="store.addChart()">
+          + Ajouter un graphique
+        </button>
         <p class="hint">Graphique actif : n°{{ store.activeChartId }}</p>
       </aside>
 
@@ -72,7 +74,18 @@ function measuresOf(ids: string[]) {
           :class="{ active: chart.id === store.activeChartId }"
           @click="store.setActive(chart.id)"
         >
-          <h2>Graphique {{ chart.id }}</h2>
+          <div class="chart-header">
+            <h2>Graphique {{ chart.id }}</h2>
+            <button
+              v-if="store.charts.length > 1"
+              type="button"
+              class="btn-delete"
+              title="Supprimer ce graphique"
+              @click.stop="store.removeChart(chart.id)"
+            >
+              ✕
+            </button>
+          </div>
           <ChartPanel
             v-if="chart.measureIds.length"
             :measures="measuresOf(chart.measureIds)"
@@ -209,5 +222,31 @@ h2 {
   margin: 32px 0;
   text-align: center;
   color: #9ca3af;
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.chart-header h2 {
+  margin: 0;
+}
+
+.btn-delete {
+  background: none;
+  border: none;
+  color: #9ca3af;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.btn-delete:hover {
+  background: #fee2e2;
+  color: var(--color-error);
 }
 </style>
