@@ -23,9 +23,7 @@ function onFileSelected(file: File) {
       <FileDropzone @file-selected="onFileSelected" />
 
       <p v-if="selectedFile" class="file-info">
-        Fichier choisi : {{ selectedFile.name }} ({{
-          (selectedFile.size / 1024 / 1024).toFixed(1)
-        }}
+        Fichier choisi : {{ selectedFile.name }} ({{ (selectedFile.size / 1024 / 1024).toFixed(1) }}
         Mo)
       </p>
 
