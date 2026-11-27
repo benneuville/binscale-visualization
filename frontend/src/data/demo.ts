@@ -15,13 +15,22 @@ export const measures: Measure[] = [
   { id: 'throughput', label: 'Débit', unit: 'msg/s', color: '#e08a1e' },
 ]
 
-// Les heures affichées sur l'axe horizontal
-export const timeLabels = ['10:00', '10:02', '10:04', '10:06', '10:08', '10:10']
+// Les instants des mesures, en secondes depuis minuit :
+// un point toutes les 20 s, de 10:00:00 à 10:10:00 (31 points)
+const START = 10 * 3600
+const STEP = 20
+const COUNT = 31
+export const timeSeconds: number[] = Array.from({ length: COUNT }, (_, i) => START + i * STEP)
 
-// Les valeurs de chaque mesure, une valeur par heure (même ordre que timeLabels)
+// Fabrique une courbe ondulée, toujours la même (pas d'aléatoire)
+function makeSeries(base: number, amplitude: number, phase: number): number[] {
+  return timeSeconds.map((_, i) => Math.round(base + amplitude * Math.sin(i / 4 + phase)))
+}
+
+// Les valeurs de chaque mesure : une valeur par instant de timeSeconds
 export const demoValues: Record<string, number[]> = {
-  latency: [120, 135, 142, 150, 138, 128],
-  messages: [95, 110, 118, 125, 112, 100],
-  clients: [40, 45, 52, 55, 50, 47],
-  throughput: [70, 82, 90, 95, 88, 80],
+  latency: makeSeries(135, 18, 0),
+  messages: makeSeries(110, 15, 1),
+  clients: makeSeries(48, 8, 2),
+  throughput: makeSeries(82, 12, 3),
 }

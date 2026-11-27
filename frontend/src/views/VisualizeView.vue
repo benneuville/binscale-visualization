@@ -1,17 +1,25 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import ChartPanel from '../components/charts/ChartPanel.vue'
 import { useChartsStore } from '../stores/charts'
-import { demoExperiments, measures, timeLabels, demoValues } from '../data/demo'
+import { demoExperiments, measures, timeSeconds, demoValues } from '../data/demo'
+import { parseTime, formatTime } from '../utils/time'
 
 // L'identifiant de l'expérience est dans l'adresse : /visualiser/1
 const route = useRoute()
 const selectedId = ref(Number(route.params.id) || 1)
 
-// Période affichée (champs « Début » et « Fin »)
+// Ce que l'utilisateur tape dans les champs
 const startTime = ref('10:00:00')
 const endTime = ref('10:10:00')
+// Message d'erreur sous les champs (vide = pas d'erreur)
+const periodError = ref('')
+// La période réellement appliquée aux graphiques (en secondes)
+const appliedRange = ref({
+  start: parseTime(startTime.value) ?? 0,
+  end: parseTime(endTime.value) ?? 0,
+})
 
 // Le magasin des graphiques
 const store = useChartsStore()
@@ -20,6 +28,43 @@ const store = useChartsStore()
 function measuresOf(ids: string[]) {
   return measures.filter((m) => ids.includes(m.id))
 }
+
+// Appelée par le bouton « Appliquer » (ou la touche Entrée)
+function applyPeriod() {
+  const start = parseTime(startTime.value)
+  const end = parseTime(endTime.value)
+
+  if (start === null || end === null) {
+    periodError.value = 'Format attendu : HH:MM:SS (ex. 10:04:30).'
+    return
+  }
+  if (start >= end) {
+    periodError.value = 'Le début doit être avant la fin.'
+    return
+  }
+  periodError.value = ''
+  appliedRange.value = { start, end }
+}
+
+// Un instant est-il dans la période appliquée ?
+function inRange(t: number) {
+  return t >= appliedRange.value.start && t <= appliedRange.value.end
+}
+
+// Étiquettes de l'axe : seulement les instants de la période
+const visibleLabels = computed(() => timeSeconds.filter(inRange).map((t) => formatTime(t)))
+
+// Valeurs : pour chaque mesure, seulement les points de la période
+const visibleValues = computed(() => {
+  const result: Record<string, number[]> = {}
+  for (const [id, series] of Object.entries(demoValues)) {
+    result[id] = series.filter((_, i) => {
+      const t = timeSeconds[i]
+      return t !== undefined && inRange(t)
+    })
+  }
+  return result
+})
 </script>
 
 <template>
@@ -61,11 +106,17 @@ function measuresOf(ids: string[]) {
       <section>
         <div class="period-row">
           <strong>Période :</strong>
-          <input v-model="startTime" type="text" />
+          <input
+            v-model="startTime"
+            type="text"
+            placeholder="HH:MM:SS"
+            @keyup.enter="applyPeriod"
+          />
           <span>à</span>
-          <input v-model="endTime" type="text" />
-          <button type="button" class="btn-apply">Appliquer</button>
+          <input v-model="endTime" type="text" placeholder="HH:MM:SS" @keyup.enter="applyPeriod" />
+          <button type="button" class="btn-apply" @click="applyPeriod">Appliquer</button>
         </div>
+        <p v-if="periodError" class="period-error">{{ periodError }}</p>
 
         <article
           v-for="chart in store.charts"
@@ -86,13 +137,14 @@ function measuresOf(ids: string[]) {
               ✕
             </button>
           </div>
+          <p v-if="!chart.measureIds.length" class="empty">Coche une mesure pour l'afficher ici.</p>
+          <p v-else-if="!visibleLabels.length" class="empty">Aucune donnée sur cette période.</p>
           <ChartPanel
-            v-if="chart.measureIds.length"
+            v-else
             :measures="measuresOf(chart.measureIds)"
-            :labels="timeLabels"
-            :values="demoValues"
+            :labels="visibleLabels"
+            :values="visibleValues"
           />
-          <p v-else class="empty">Coche une mesure pour l'afficher ici.</p>
           <div class="zoom-buttons">
             <button type="button" class="btn-secondary">Zoom horizontal</button>
             <button type="button" class="btn-secondary">Zoom vertical</button>
@@ -247,6 +299,11 @@ h2 {
 
 .btn-delete:hover {
   background: #fee2e2;
+  color: var(--color-error);
+}
+
+.period-error {
+  margin: -4px 0 16px;
   color: var(--color-error);
 }
 </style>
