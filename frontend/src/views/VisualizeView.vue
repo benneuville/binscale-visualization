@@ -145,10 +145,6 @@ const visibleValues = computed(() => {
             :labels="visibleLabels"
             :values="visibleValues"
           />
-          <div class="zoom-buttons">
-            <button type="button" class="btn-secondary">Zoom horizontal</button>
-            <button type="button" class="btn-secondary">Zoom vertical</button>
-          </div>
         </article>
       </section>
     </div>
@@ -253,12 +249,6 @@ h2 {
   padding: 9px 24px;
   font-weight: 700;
   cursor: pointer;
-}
-
-.zoom-buttons {
-  display: flex;
-  gap: 13px;
-  margin-top: 13px;
 }
 
 .chart-card {

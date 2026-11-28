@@ -35,3 +35,10 @@ body {
 .btn-secondary:hover {
   background: var(--color-bg);
 }
+
+/* Bouton « interrupteur » allumé */
+.btn-secondary.active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
