@@ -1,1 +1,10 @@
 .vscode/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.duckdb
+*.duckdb.wal
+*.db
+metrics-archive.parquet
+GUIDE_PRESENTATION.*
